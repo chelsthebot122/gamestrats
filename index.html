@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOW TO WIN 3 GAMES</title>
+<style>
+  body { background: #f6f2e7; font-family: Verdana, Geneva, sans-serif; font-size: 15px; line-height: 1.5; color: #222; max-width: 760px; margin: 20px auto; padding: 0 16px; }
+  h1 { color: #1a3a6b; text-align: center; font-family: Georgia, serif; }
+  h2 { color: #8b2e2e; font-family: Georgia, serif; border-bottom: 2px solid #8b2e2e; }
+  a { color: #1a3a6b; }
+  hr { border: 0; border-top: 1px solid #bbb; }
+  .page { display: none; }
+  table.menu { width: 100%; border-collapse: collapse; }
+  table.menu td { border: 2px solid #1a3a6b; padding: 12px; background: #fffdf5; }
+  table.menu button { font-size: 20px; padding: 8px 16px; cursor: pointer; font-family: Georgia, serif; }
+  td.ttt button { width: 60px; height: 60px; font-size: 30px; }
+  table.c4 td { width: 40px; height: 40px; border: 1px solid black; text-align: center; }
+  table.ck td { width: 48px; height: 48px; text-align: center; font-size: 46px; line-height: 1; padding: 0; }
+  .dark { background: #8b4513; }
+  .light { background: #f5deb3; }
+  .big { font-size: 18px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>How To Win 3 Classic Games</h1>
+
+<!-- ================= HOME SCREEN ================= -->
+<div id="page-home" class="page">
+  <b id="total">nothing played yet</b></p>
+
+  <table class="menu">
+    <tr>
+      <td><button onclick="showPage('ttt')">Tic Tac Toe</button></td>
+      <td>Can you make the computer slip up? (or just tie)</td>
+    </tr>
+    <tr>
+      <td><button onclick="showPage('c4')">Connect Four</button></td>
+      <td>Take the center, build double threats, and beat three levels of computer</td>
+    </tr>
+    <tr>
+      <td><button onclick="showPage('ck')">Checkers</button></td>
+      <td>Forced jumps and traps</td>
+    </tr>
+  </table>
+
+  <h2>Basic rundown</h2>
+  <ol>
+    <li>Always look at what THEY threaten before your own move</li>
+    <li>The center is good in every game</li>
+    <li>Two threats at once beats one big threat</li>
+  </ol>
+</div>
+
+<div id="page-ttt" class="page">
+<p><a href="#" onclick="showPage('home'); return false;">&larr; back to home</a></p>
+<!-- ================= TIC TAC TOE ================= -->
+<h2><a name="ttt"></a>1. Tic Tac Toe</h2>
+<p><b>The secret:</b> if both people play perfectly the game is ALWAYS a tie. So you can't force a win,
+you can only set traps and hope the other person messes up.</p>
+<ul>
+  <li>Go first? Take a <b>corner</b>. Most mistakes happen after a corner start.</li>
+  <li>If they take the center, take a corner too.</li>
+  <li>Always check: can I win now? Can they win next turn? Block it!</li>
+  <li>Make a <b>fork</b>: one move that makes TWO ways to win at once.</li>
+</ul>
+
+<p>Computer level:
+  <select id="tttLevel">
+    <option value="easy">easy (random)</option>
+    <option value="medium">medium (blocks and wins)</option>
+    <option value="hard">hard (perfect)</option>
+  </select>
+  <input type="checkbox" id="tttFirst"> computer goes first
+  <button onclick="tttNew()">New Game</button>
+  <button onclick="tttHint()">Hint!</button>
+</p>
+<table class="ttt" cellspacing="2"><tbody id="tttBoard"></tbody></table>
+<p class="big" id="tttMsg">your move! you are X</p>
+<p>Wins: <span id="tttW">0</span> &nbsp; Ties: <span id="tttT">0</span> &nbsp; Losses: <span id="tttL">0</span></p>
+
+</div>
+
+<div id="page-c4" class="page">
+<p><a href="#" onclick="showPage('home'); return false;">&larr; back to home</a></p>
+
+<!-- ================= CONNECT FOUR ================= -->
+<h2><a name="c4"></a>2. Connect Four</h2>
+<p><b>The secret:</b> Connect Four is a SOLVED game. The player who goes first can always win
+(starting in the middle column), but it's very hard to do perfectly.</p>
+<ul>
+  <li>Take the <b>middle column</b>. More lines go through the middle than anywhere else.</li>
+  <li>Make <b>two threats at once</b>, because they can only block one.</li>
+  <li>Watch out for the empty spot <i>under</i> a spot you want. Whoever fills it gives the other player the square on top.</li>
+  <li>Diagonals are sneaky. Check them every turn.</li>
+</ul>
+
+<p>Computer level:
+  <select id="c4Level">
+    <option value="0">easy (random)</option>
+    <option value="2">medium</option>
+    <option value="5">hard</option>
+  </select>
+  <button onclick="c4New()">New Game</button>
+  <button onclick="c4Hint()">Hint!</button>
+</p>
+<p>You are RED, computer is YELLOW. Click a button to drop a piece.</p>
+<table class="c4" cellspacing="0">
+  <thead id="c4Buttons"></thead>
+  <tbody id="c4Board"></tbody>
+</table>
+<p class="big" id="c4Msg">your move!</p>
+<p>Wins: <span id="c4W">0</span> &nbsp; Ties: <span id="c4T">0</span> &nbsp; Losses: <span id="c4L">0</span></p>
+
+</div>
+
+<div id="page-ck" class="page">
+<p><a href="#" onclick="showPage('home'); return false;">&larr; back to home</a></p>
+
+<!-- ================= CHECKERS ================= -->
+<h2><a name="ck"></a>3. Checkers</h2>
+<p><b>The secret:</b> there is no single winning move. Checkers is about <b>tempo</b>, <b>structure</b>
+and <b>forced jumps</b>. (Fun fact: scientists proved in 2007 that perfect play is a draw.)</p>
+<ul>
+  <li>Keep your <b>back row</b> home as long as you can. It stops them from getting kings.</li>
+  <li>Control the <b>center</b>. Pieces on the edge only have one way to go.</li>
+  <li>Keep pieces <b>together</b>. A lonely piece is easy to jump.</li>
+  <li>Jumps are <b>forced</b>. You can sacrifice a piece to make them jump into a trap and then take 2.</li>
+  <li>If you're ahead, trade pieces. If you're behind, avoid trades.</li>
+</ul>
+
+<p>Computer level:
+  <select id="ckLevel">
+    <option value="easy">easy (random)</option>
+    <option value="3">medium</option>
+    <option value="6">hard</option>
+  </select>
+  <button onclick="ckNew()">New Game</button>
+  <button onclick="ckHint()">Hint!</button>
+</p>
+<p>You are <font color="red"><b>RED</b></font> (bottom) and you move UP. Click a piece, then click a green square.
+Reach the far side to become a king (&#9818;), and kings can go backwards too.
+If you can jump, you <b>have to</b>. For a double jump, click the very last square.</p>
+<table class="ck" cellspacing="0"><tbody id="ckBoard"></tbody></table>
+<p class="big" id="ckMsg">your move!</p>
+<p>Wins: <span id="ckW">0</span> &nbsp; Draws: <span id="ckT">0</span> &nbsp; Losses: <span id="ckL">0</span></p>
+
+<p><a href="#" onclick="showPage('home'); return false;">&larr; back to home</a></p>
+</div>
+
+<script>
+  // show one page at a time
+  function showPage(name) {
+    let pages = ["home", "ttt", "c4", "ck"];
+    for (let p of pages) {
+      document.getElementById("page-" + p).style.display = (p == name) ? "block" : "none";
+    }
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- total score ----------
+  let score = { ttt: 0, c4: 0, ck: 0 };
+  function showTotal() {
+    document.getElementById("total").innerText =
+      "Tic Tac Toe wins: " + score.ttt + " | Connect Four wins: " + score.c4 + " | Checkers wins: " + score.ck;
+  }
+
+  // =====================================================
+  //                    TIC TAC TOE
+  // =====================================================
+  let tb = ["", "", "", "", "", "", "", "", ""];
+  let tOver = false;
+  let tStats = { w: 0, t: 0, l: 0 };
+  const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+  function tWinner(b) {
+    for (let l of lines) {
+      if (b[l[0]] && b[l[0]] == b[l[1]] && b[l[0]] == b[l[2]]) return b[l[0]];
+    }
+    return null;
+  }
+  function tEmpty(b) {
+    let e = [];
+    for (let i = 0; i < 9; i++) if (b[i] == "") e.push(i);
+    return e;
+  }
+  // score from O's point of view: O wants high, X wants low
+  function tMinimax(b, turn) {
+    let w = tWinner(b);
+    if (w == "O") return 1;
+    if (w == "X") return -1;
+    let empties = tEmpty(b);
+    if (empties.length == 0) return 0;
+    let best = turn == "O" ? -2 : 2;
+    for (let i of empties) {
+      b[i] = turn;
+      let s = tMinimax(b, turn == "O" ? "X" : "O");
+      b[i] = "";
+      if (turn == "O" && s > best) best = s;
+      if (turn == "X" && s < best) best = s;
+    }
+    return best;
+  }
+  function tBestMove(player) {
+    let best = null, bestScore = player == "O" ? -2 : 2;
+    for (let i of tEmpty(tb)) {
+      tb[i] = player;
+      let s = tMinimax(tb, player == "O" ? "X" : "O");
+      tb[i] = "";
+      if ((player == "O" && s > bestScore) || (player == "X" && s < bestScore)) {
+        bestScore = s; best = i;
+      }
+    }
+    return best;
+  }
+  function tFindWinning(player) {
+    for (let i of tEmpty(tb)) {
+      tb[i] = player;
+      let w = tWinner(tb);
+      tb[i] = "";
+      if (w == player) return i;
+    }
+    return null;
+  }
+  function tComputerMove() {
+    let level = document.getElementById("tttLevel").value;
+    let empties = tEmpty(tb);
+    if (empties.length == 0) return;
+    let move;
+    if (level == "easy") {
+      move = empties[Math.floor(Math.random() * empties.length)];
+    } else if (level == "medium") {
+      move = tFindWinning("O");
+      if (move === null) move = tFindWinning("X");
+      if (move === null) move = empties[Math.floor(Math.random() * empties.length)];
+    } else {
+      move = tBestMove("O");
+    }
+    tb[move] = "O";
+  }
+  function tDraw(hintSpot) {
+    let html = "";
+    for (let r = 0; r < 3; r++) {
+      html += "<tr>";
+      for (let c = 0; c < 3; c++) {
+        let i = r * 3 + c;
+        let label = tb[i] == "" ? "&nbsp;" : tb[i];
+        let style = i === hintSpot ? ' style="background:yellow"' : "";
+        html += '<td class="ttt"><button' + style + ' onclick="tClick(' + i + ')">' + label + "</button></td>";
+      }
+      html += "</tr>";
+    }
+    document.getElementById("tttBoard").innerHTML = html;
+  }
+  function tCheckEnd() {
+    let w = tWinner(tb);
+    let msg = document.getElementById("tttMsg");
+    if (w == "X") { msg.innerText = "YOU WIN!!! 🎉"; tStats.w++; score.ttt++; }
+    else if (w == "O") { msg.innerText = "the computer won. try the Hint button!"; tStats.l++; }
+    else if (tEmpty(tb).length == 0) { msg.innerText = "it's a tie (that's normal in this game)"; tStats.t++; }
+    else return false;
+    tOver = true;
+    document.getElementById("tttW").innerText = tStats.w;
+    document.getElementById("tttT").innerText = tStats.t;
+    document.getElementById("tttL").innerText = tStats.l;
+    showTotal();
+    return true;
+  }
+  function tClick(i) {
+    if (tOver || tb[i] != "") return;
+    tb[i] = "X";
+    if (!tCheckEnd()) {
+      tComputerMove();
+      tCheckEnd();
+      if (!tOver) document.getElementById("tttMsg").innerText = "your move!";
+    }
+    tDraw();
+  }
+  function tttNew() {
+    tb = ["", "", "", "", "", "", "", "", ""];
+    tOver = false;
+    document.getElementById("tttMsg").innerText = "your move! you are X";
+    if (document.getElementById("tttFirst").checked) tComputerMove();
+    tDraw();
+  }
+  function tttHint() {
+    if (tOver) return;
+    let spot = tBestMove("X");
+    tDraw(spot);
+    document.getElementById("tttMsg").innerText = "the yellow square is the best move!";
+  }
+
+  // =====================================================
+  //                    CONNECT FOUR
+  // =====================================================
+  const ROWS = 6, COLS = 7;
+  let cb = [];
+  let cOver = false;
+  let cStats = { w: 0, t: 0, l: 0 };
+
+  function cMake() {
+    cb = [];
+    for (let r = 0; r < ROWS; r++) cb.push([0,0,0,0,0,0,0]);
+  }
+  function cValid(b) {
+    let v = [];
+    for (let c of [3,2,4,1,5,0,6]) if (b[0][c] == 0) v.push(c);  // middle first
+    return v;
+  }
+  function cDrop(b, c, p) {
+    let r = ROWS - 1;
+    while (b[r][c] != 0) r--;
+    b[r][c] = p;
+    return r;
+  }
+  function cWin(b, p) {
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        if (b[r][c] != p) continue;
+        let dirs = [[0,1],[1,0],[1,1],[1,-1]];
+        for (let d of dirs) {
+          let n = 1;
+          while (n < 4) {
+            let rr = r + d[0] * n, cc = c + d[1] * n;
+            if (rr < 0 || rr >= ROWS || cc < 0 || cc >= COLS || b[rr][cc] != p) break;
+            n++;
+          }
+          if (n == 4) return true;
+        }
+      }
+    }
+    return false;
+  }
+  function cWindow(w, me) {
+    let mine = 0, theirs = 0, empty = 0;
+    for (let x of w) {
+      if (x == me) mine++;
+      else if (x == 0) empty++;
+      else theirs++;
+    }
+    if (mine == 3 && empty == 1) return 5;
+    if (mine == 2 && empty == 2) return 2;
+    if (theirs == 3 && empty == 1) return -6;
+    return 0;
+  }
+  function cEval(b, me) {
+    let s = 0;
+    for (let r = 0; r < ROWS; r++) if (b[r][3] == me) s += 3;
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        let dirs = [[0,1],[1,0],[1,1],[1,-1]];
+        for (let d of dirs) {
+          let w = [];
+          for (let n = 0; n < 4; n++) {
+            let rr = r + d[0] * n, cc = c + d[1] * n;
+            if (rr < 0 || rr >= ROWS || cc < 0 || cc >= COLS) break;
+            w.push(b[rr][cc]);
+          }
+          if (w.length == 4) s += cWindow(w, me);
+        }
+      }
+    }
+    return s;
+  }
+  // returns [score, column] from the point of view of "me"
+  function cSearch(b, depth, alpha, beta, maxing, me) {
+    let opp = 3 - me;
+    if (cWin(b, me)) return [100000 + depth, null];
+    if (cWin(b, opp)) return [-100000 - depth, null];
+    let valid = cValid(b);
+    if (valid.length == 0) return [0, null];
+    if (depth == 0) return [cEval(b, me), null];
+    let best = maxing ? -Infinity : Infinity;
+    let bestCol = valid[0];
+    let who = maxing ? me : opp;
+    for (let c of valid) {
+      let r = cDrop(b, c, who);
+      let s = cSearch(b, depth - 1, alpha, beta, !maxing, me)[0];
+      b[r][c] = 0;
+      if (maxing && s > best) { best = s; bestCol = c; }
+      if (!maxing && s < best) { best = s; bestCol = c; }
+      if (maxing) alpha = Math.max(alpha, best); else beta = Math.min(beta, best);
+      if (alpha >= beta) break;
+    }
+    return [best, bestCol];
+  }
+  function cDraw(hintCol) {
+    let top = "<tr>";
+    for (let c = 0; c < COLS; c++) {
+      let mark = c === hintCol ? ' style="background:yellow"' : "";
+      top += '<td style="border:none"><button' + mark + ' onclick="cClick(' + c + ')">drop</button></td>';
+    }
+    document.getElementById("c4Buttons").innerHTML = top + "</tr>";
+    let html = "";
+    for (let r = 0; r < ROWS; r++) {
+      html += "<tr>";
+      for (let c = 0; c < COLS; c++) {
+        let color = cb[r][c] == 1 ? "red" : cb[r][c] == 2 ? "yellow" : "white";
+        html += '<td style="background:' + color + '">&nbsp;</td>';
+      }
+      html += "</tr>";
+    }
+    document.getElementById("c4Board").innerHTML = html;
+  }
+  function cEnd() {
+    let msg = document.getElementById("c4Msg");
+    if (cWin(cb, 1)) { msg.innerText = "YOU WIN!!! 🎉"; cStats.w++; score.c4++; }
+    else if (cWin(cb, 2)) { msg.innerText = "the computer connected four. try Hint!"; cStats.l++; }
+    else if (cValid(cb).length == 0) { msg.innerText = "board full, it's a tie"; cStats.t++; }
+    else return false;
+    cOver = true;
+    document.getElementById("c4W").innerText = cStats.w;
+    document.getElementById("c4T").innerText = cStats.t;
+    document.getElementById("c4L").innerText = cStats.l;
+    showTotal();
+    return true;
+  }
+  function cComputerMove() {
+    let depth = Number(document.getElementById("c4Level").value);
+    let valid = cValid(cb);
+    let col;
+    if (depth == 0) col = valid[Math.floor(Math.random() * valid.length)];
+    else col = cSearch(cb, depth, -Infinity, Infinity, true, 2)[1];
+    cDrop(cb, col, 2);
+  }
+  function cClick(c) {
+    if (cOver || cb[0][c] != 0) return;
+    cDrop(cb, c, 1);
+    if (!cEnd()) {
+      cComputerMove();
+      cEnd();
+      if (!cOver) document.getElementById("c4Msg").innerText = "your move!";
+    }
+    cDraw();
+  }
+  function c4New() {
+    cMake();
+    cOver = false;
+    document.getElementById("c4Msg").innerText = "your move!";
+    cDraw();
+  }
+  function c4Hint() {
+    if (cOver) return;
+    let col = cSearch(cb, 5, -Infinity, Infinity, true, 1)[1];
+    cDraw(col);
+    document.getElementById("c4Msg").innerText = "try the yellow button! (column " + (col + 1) + ")";
+  }
+
+  // =====================================================
+  //                       CHECKERS
+  // =====================================================
+  // "r" = red man, "R" = red king, "b" = black man, "B" = black king, "" = empty
+  // red (you) starts at the bottom and moves UP. black (computer) moves DOWN.
+  let ck = [];
+  let ckTurn = "r";
+  let ckSel = null;       // the piece you clicked
+  let ckOver = false;
+  let ckBusy = false;     // true while the computer is thinking
+  let ckQuiet = 0;        // moves since a capture or a man moved (for draws)
+  let ckHintMove = null;
+  let ckLast = null;      // squares of the last move
+  let ckStats = { w: 0, t: 0, l: 0 };
+
+  function ckSetup() {
+    ck = [];
+    for (let r = 0; r < 8; r++) {
+      let row = [];
+      for (let c = 0; c < 8; c++) {
+        let piece = "";
+        if ((r + c) % 2 == 1) {          // only dark squares
+          if (r < 3) piece = "b";
+          if (r > 4) piece = "r";
+        }
+        row.push(piece);
+      }
+      ck.push(row);
+    }
+  }
+  function ckSide(p) { return p == "" ? "" : p.toLowerCase(); }
+  function ckInside(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+  function ckDirs(p) {
+    if (p == "R" || p == "B") return [-1, 1];  // kings go both ways
+    return p == "r" ? [-1] : [1];
+  }
+
+  // find every chain of jumps starting from a square
+  function ckJumps(b, r, c, p, path, caps, out) {
+    let found = false;
+    for (let dr of ckDirs(p)) {
+      for (let dc of [-1, 1]) {
+        let mr = r + dr, mc = c + dc;      // the piece we jump over
+        let lr = r + 2 * dr, lc = c + 2 * dc; // where we land
+        if (!ckInside(lr, lc)) continue;
+        let target = b[mr][mc];
+        if (target == "" || ckSide(target) == ckSide(p)) continue;
+        if (caps.some(x => x[0] == mr && x[1] == mc)) continue;
+        if (b[lr][lc] != "") continue;
+        found = true;
+        let newPath = path.concat([[lr, lc]]);
+        let newCaps = caps.concat([[mr, mc]]);
+        let becomesKing = (p == "r" && lr == 0) || (p == "b" && lr == 7);
+        if (becomesKing) out.push({ path: newPath, caps: newCaps }); // turn ends when you crown
+        else ckJumps(b, lr, lc, p, newPath, newCaps, out);
+      }
+    }
+    if (!found && caps.length > 0) out.push({ path: path, caps: caps });
+  }
+
+  // every legal move for a side. if any jump exists, ONLY jumps are allowed
+  function ckMoves(b, side) {
+    let jumps = [], steps = [];
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        let p = b[r][c];
+        if (p == "" || ckSide(p) != side) continue;
+        b[r][c] = "";   // pretend the piece has left its square
+        ckJumps(b, r, c, p, [[r, c]], [], jumps);
+        b[r][c] = p;
+        for (let dr of ckDirs(p)) {
+          for (let dc of [-1, 1]) {
+            let nr = r + dr, nc = c + dc;
+            if (ckInside(nr, nc) && b[nr][nc] == "") {
+              steps.push({ path: [[r, c], [nr, nc]], caps: [] });
+            }
+          }
+        }
+      }
+    }
+    return jumps.length > 0 ? jumps : steps;
+  }
+
+  // return a NEW board with the move done
+  function ckApply(b, m) {
+    let nb = b.map(row => row.slice());
+    let from = m.path[0];
+    let to = m.path[m.path.length - 1];
+    let p = nb[from[0]][from[1]];
+    nb[from[0]][from[1]] = "";
+    for (let cp of m.caps) nb[cp[0]][cp[1]] = "";
+    if (p == "r" && to[0] == 0) p = "R";
+    if (p == "b" && to[0] == 7) p = "B";
+    nb[to[0]][to[1]] = p;
+    return nb;
+  }
+
+  // how good is this board for "me"? (higher = better)
+  function ckEval(b, me) {
+    let score = 0;
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        let p = b[r][c];
+        if (p == "") continue;
+        let side = p.toLowerCase();
+        let value;
+        if (p == p.toUpperCase()) {
+          value = 170;                                  // king
+        } else {
+          value = 100;                                  // man
+          value += (side == "r" ? 7 - r : r) * 4;       // closer to a king
+          if (side == "r" && r == 7) value += 8;        // back row guards
+          if (side == "b" && r == 0) value += 8;
+        }
+        if (c >= 2 && c <= 5 && r >= 2 && r <= 5) value += 3; // center
+        score += side == me ? value : -value;
+      }
+    }
+    return score;
+  }
+
+  function ckSearch(b, side, depth, alpha, beta, me) {
+    let moves = ckMoves(b, side);
+    if (moves.length == 0) return side == me ? -100000 - depth : 100000 + depth;
+    // keep looking while jumps are happening, so we don't stop mid-fight
+    if (depth <= 0 && !(moves[0].caps.length > 0 && depth > -4)) return ckEval(b, me);
+    let maxing = side == me;
+    let best = maxing ? -Infinity : Infinity;
+    let other = side == "r" ? "b" : "r";
+    for (let m of moves) {
+      let s = ckSearch(ckApply(b, m), other, depth - 1, alpha, beta, me);
+      if (maxing) { if (s > best) best = s; alpha = Math.max(alpha, best); }
+      else { if (s < best) best = s; beta = Math.min(beta, best); }
+      if (alpha >= beta) break;
+    }
+    return best;
+  }
+
+  function ckPick(b, side, depth) {
+    let moves = ckMoves(b, side);
+    let other = side == "r" ? "b" : "r";
+    let best = [], bestScore = -Infinity;
+    for (let m of moves) {
+      let s = ckSearch(ckApply(b, m), other, depth - 1, -Infinity, Infinity, side);
+      if (s > bestScore) { bestScore = s; best = [m]; }
+      else if (s == bestScore) best.push(m);
+    }
+    return best[Math.floor(Math.random() * best.length)];
+  }
+
+  function ckSay(text) { document.getElementById("ckMsg").innerText = text; }
+
+  function ckDraw() {
+    let moves = (ckTurn == "r" && !ckOver) ? ckMoves(ck, "r") : [];
+    let dests = [];
+    if (ckSel) {
+      for (let m of moves) {
+        if (m.path[0][0] == ckSel[0] && m.path[0][1] == ckSel[1]) dests.push(m.path[m.path.length - 1]);
+      }
+    }
+    let same = (a, r, c) => a && a[0] == r && a[1] == c;
+    let html = "";
+    for (let r = 0; r < 8; r++) {
+      html += "<tr>";
+      for (let c = 0; c < 8; c++) {
+        let dark = (r + c) % 2 == 1;
+        let bg = dark ? "#8b4513" : "#f5deb3";
+        if (dark && ckLast && (same(ckLast[0], r, c) || same(ckLast[1], r, c))) bg = "#5b7fa6";
+        if (dests.some(d => same(d, r, c))) bg = "#5fc45f";
+        if (ckHintMove && (same(ckHintMove.path[0], r, c) || same(ckHintMove.path[ckHintMove.path.length - 1], r, c))) bg = "orange";
+        if (same(ckSel, r, c)) bg = "yellow";
+        let p = ck[r][c];
+        let txt = "&nbsp;";
+        if (p != "") {
+          let glyph = p == p.toUpperCase() ? "&#9818;" : "&#9679;";
+          let look = ckSide(p) == "r" ? "color:#e01818" : "color:#111;text-shadow:0 0 3px #fff";
+          txt = '<span style="' + look + '">' + glyph + "</span>";
+        }
+        let click = dark ? ' onclick="ckClick(' + r + ',' + c + ')" style="background:' + bg + ';cursor:pointer"' : ' style="background:' + bg + '"';
+        html += "<td" + click + ">" + txt + "</td>";
+      }
+      html += "</tr>";
+    }
+    document.getElementById("ckBoard").innerHTML = html;
+  }
+
+  function ckClick(r, c) {
+    if (ckOver || ckBusy || ckTurn != "r") return;
+    ckHintMove = null;
+    let moves = ckMoves(ck, "r");
+    let p = ck[r][c];
+    if (p != "" && ckSide(p) == "r") {
+      let canMove = moves.some(m => m.path[0][0] == r && m.path[0][1] == c);
+      if (canMove) {
+        ckSel = [r, c];
+        ckSay("now click a green square");
+      } else {
+        ckSel = null;
+        ckSay(moves[0].caps.length > 0 ? "you MUST jump with a different piece!" : "that piece is stuck, pick another");
+      }
+      ckDraw();
+      return;
+    }
+    if (ckSel) {
+      let m = moves.find(x =>
+        x.path[0][0] == ckSel[0] && x.path[0][1] == ckSel[1] &&
+        x.path[x.path.length - 1][0] == r && x.path[x.path.length - 1][1] == c);
+      if (m) { ckPlay(m); return; }
+    }
+    ckSel = null;
+    ckDraw();
+  }
+
+  function ckPlay(m) {
+    let who = ckTurn;
+    let moved = ck[m.path[0][0]][m.path[0][1]];
+    ck = ckApply(ck, m);
+    // draw rule: 80 half-moves with no capture and no man moving
+    if (m.caps.length > 0 || moved == moved.toLowerCase()) ckQuiet = 0; else ckQuiet++;
+    ckLast = [m.path[0], m.path[m.path.length - 1]];
+    ckSel = null;
+    ckHintMove = null;
+    ckTurn = who == "r" ? "b" : "r";
+    if (ckCheckEnd()) { ckDraw(); return; }
+    ckDraw();
+    if (ckTurn == "b") {
+      ckBusy = true;
+      ckSay(m.caps.length > 0 ? "nice jump! computer is thinking..." : "computer is thinking...");
+      setTimeout(ckComputer, 500);
+    } else {
+      let next = ckMoves(ck, "r");
+      let note = m.caps.length > 1 ? "the computer double-jumped! " : m.caps.length == 1 ? "the computer captured one. " : "";
+      ckSay(note + (next[0].caps.length > 0 ? "you MUST jump!" : "your move!"));
+    }
+  }
+
+  function ckComputer() {
+    let level = document.getElementById("ckLevel").value;
+    let moves = ckMoves(ck, "b");
+    let m;
+    if (level == "easy") m = moves[Math.floor(Math.random() * moves.length)];
+    else m = ckPick(ck, "b", Number(level));
+    ckBusy = false;
+    ckPlay(m);
+  }
+
+  function ckCheckEnd() {
+    let moves = ckMoves(ck, ckTurn);
+    let msg;
+    if (moves.length == 0 && ckTurn == "b") { msg = "YOU WIN!!! the computer has no moves left 🎉"; ckStats.w++; score.ck++; }
+    else if (moves.length == 0) { msg = "the computer wins. try the Hint button!"; ckStats.l++; }
+    else if (ckQuiet >= 80) { msg = "draw! nobody can make progress"; ckStats.t++; }
+    else return false;
+    ckOver = true;
+    ckSay(msg);
+    document.getElementById("ckW").innerText = ckStats.w;
+    document.getElementById("ckT").innerText = ckStats.t;
+    document.getElementById("ckL").innerText = ckStats.l;
+    showTotal();
+    return true;
+  }
+
+  function ckHint() {
+    if (ckOver || ckBusy || ckTurn != "r") return;
+    ckSel = null;
+    ckHintMove = ckPick(ck, "r", 6);
+    ckDraw();
+    ckSay("orange = move from the first square to the second");
+  }
+
+  function ckNew() {
+    ckSetup();
+    ckTurn = "r"; ckSel = null; ckOver = false; ckBusy = false;
+    ckQuiet = 0; ckHintMove = null; ckLast = null;
+    ckSay("your move! you are red");
+    ckDraw();
+  }
+
+  // start everything
+  cMake();
+  tDraw();
+  cDraw();
+  ckNew();
+  showTotal();
+  showPage("home");
+</script>
+</body>
+</html>
